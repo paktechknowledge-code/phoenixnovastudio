@@ -2,14 +2,13 @@ name: CD - Production
 
 on:
   push:
-    branches:
-      - main            # deploy from main
+    branches: [main]
     paths:
-      - 'src/**'        # only trigger when src files change
+      - 'src/**'
       - 'package.json'
       - 'tsconfig.json'
       - 'vercel.json'
-  workflow_dispatch:     # allows manual trigger
+  workflow_dispatch:
 
 jobs:
   deploy-production:
@@ -17,8 +16,7 @@ jobs:
     environment: production
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -32,8 +30,5 @@ jobs:
       - name: Install Vercel CLI
         run: npm install -g vercel
 
-      - name: Pull Vercel Environment
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-
       - name: Deploy to Vercel
-        run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }} --confirm
